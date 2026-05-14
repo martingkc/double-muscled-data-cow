@@ -7,4 +7,8 @@ from app import create_app
 
 if __name__ == "__main__":
     app = create_app()
+<<<<<<< HEAD
     app.run(host="0.0.0.0", port=5001, debug=True, use_reloader=False)
+=======
+    app.run(host="0.0.0.0", port=5001, debug=True)
+>>>>>>> 680aada54f6f435510fc78ce21ce42f01e909143

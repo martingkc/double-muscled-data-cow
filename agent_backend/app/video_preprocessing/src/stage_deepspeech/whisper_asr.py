@@ -1,5 +1,8 @@
 import os
+<<<<<<< HEAD
 import json
+=======
+>>>>>>> 680aada54f6f435510fc78ce21ce42f01e909143
 import argparse
 import torch
 from transformers import pipeline
@@ -7,6 +10,7 @@ from transformers import pipeline
 _asr_pipeline = None
 
 
+<<<<<<< HEAD
 def _parse_hms(ts: str) -> float:
     """Convert HH:MM:SS to seconds."""
     h, m, s = ts.split(":")
@@ -24,6 +28,8 @@ def _dominant_speaker(speaker_segments: list, start: float, end: float) -> str:
     return max(overlap, key=overlap.get) if overlap else "unknown"
 
 
+=======
+>>>>>>> 680aada54f6f435510fc78ce21ce42f01e909143
 def _get_asr_pipeline(model_id: str = os.environ.get("WHISPER_MODEL", "openai/whisper-base")):
     global _asr_pipeline
     if _asr_pipeline is None:
@@ -67,6 +73,7 @@ def main(args):
     with open(librosa_txt, "r") as f:
         scenes = [line.strip() for line in f if line.strip()]
 
+<<<<<<< HEAD
     # Load speaker match output if available (non-fatal if absent)
     speaker_segments = []
     speaker_match_path = os.path.join(shared_dir, "speakermatchout", video_stem, "segments.json")
@@ -77,6 +84,8 @@ def main(args):
     else:
         print("No speaker match output found — transcribing without speaker attribution.")
 
+=======
+>>>>>>> 680aada54f6f435510fc78ce21ce42f01e909143
     num_scenes = len(scenes)
     print(f"Found {num_scenes} scene(s) in '{librosa_txt}'")
 
@@ -91,6 +100,7 @@ def main(args):
 
         print(f"\n--- Segment {idx} / {num_scenes - 1}  [{scenes[idx]}] ---")
         transcript = transcribe(wav_path)
+<<<<<<< HEAD
 
         # Annotate with speaker ID when diarization ran
         if speaker_segments:
@@ -107,6 +117,13 @@ def main(args):
         out_txt = os.path.join(deepspeech_out_dir, f"{video_stem}_{idx}.txt")
         with open(out_txt, "w") as f:
             f.write(output_line + "\n")
+=======
+        print(f"Transcript: {transcript}")
+
+        out_txt = os.path.join(deepspeech_out_dir, f"{video_stem}_{idx}.txt")
+        with open(out_txt, "w") as f:
+            f.write(transcript + "\n")
+>>>>>>> 680aada54f6f435510fc78ce21ce42f01e909143
         print(f"Saved → '{out_txt}'")
 
     print(f"\nDone. Transcripts written to '{deepspeech_out_dir}'")

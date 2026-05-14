@@ -31,6 +31,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 
 RUN pip install psycopg2-binary librosa
 RUN pip install flask-cors flask_httpauth langgraph-checkpoint-postgres "psycopg[binary,pool]" langchain-mcp-adapters
+<<<<<<< HEAD
 # Install CPU-only torch stack first so pyannote-audio doesn't pull the CUDA build.
 # Pin torch/torchaudio to 2.3.1 CPU — newer CPU wheels lack the FFmpeg-backed
 # torchaudio.io.AudioDecoder that pyannote.audio 3.1.x expects.
@@ -41,6 +42,8 @@ RUN pip install --no-cache-dir \
     --index-url https://download.pytorch.org/whl/cpu
 RUN pip install --no-cache-dir "pyannote.audio==3.1.1"
 RUN pip install --no-cache-dir whisperx
+=======
+>>>>>>> 680aada54f6f435510fc78ce21ce42f01e909143
 
 
 

@@ -94,4 +94,3 @@ def run_video_processing(
 
     logger.info("Video processing complete — video: %s", video_name)
     return metadata
-
