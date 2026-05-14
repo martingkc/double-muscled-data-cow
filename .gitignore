@@ -7,3 +7,4 @@ __pycache__/
 videos/
 agent_backend/app/video_preprocessing.zip
 logs/project.log.jsonl
+.env
