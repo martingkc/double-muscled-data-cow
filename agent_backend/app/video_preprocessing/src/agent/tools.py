@@ -12,7 +12,6 @@ _TRANSCRIPT_BASE = os.path.join(_BASE, "deepspeechout")
 _KEYFRAME_BASE   = os.path.join(_BASE, "objectdetectorout")
 
 
-<<<<<<< HEAD
 def update_speaker_name(video_name: str, speaker_tag: str, resolved_name: str) -> str:
     """
     Replace every occurrence of [speaker_tag] with [resolved_name] in all
@@ -74,8 +73,6 @@ def _rename_in_registry(old_id: str, new_id: str) -> bool:
         return False
 
 
-=======
->>>>>>> 680aada54f6f435510fc78ce21ce42f01e909143
 def get_current_scene_transcript(name_of_video: str, scene_number: int) -> str:
     """Return the transcript text for the given video and scene number.
 

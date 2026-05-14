@@ -29,12 +29,7 @@ def main(args):
 
     print("SCRIPT: Input at '{}' -> writing to '{}'".format(orig_input, output_dir))
     print("Extracting audio to:", audio_path)
-<<<<<<< HEAD
     execute_command("ffmpeg -y -i %s -map 0:a -ac 1 -ar 16000 %s" % (orig_input, audio_path))
-=======
-    execute_command("ffmpeg -i %s -map 0:a %s" % (orig_input, audio_path))
-
->>>>>>> 680aada54f6f435510fc78ce21ce42f01e909143
 
 def run(shared_dir: str, video_name: str) -> None:
     main({"input": f"{shared_dir}/{video_name}.mp4", "output": shared_dir})
