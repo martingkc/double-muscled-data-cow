@@ -29,6 +29,19 @@ A Flutter iOS/Android app continuously records video and periodically uploads MP
 4. **Calendar extraction** — named entity recognition produces draft calendar events for user approval
 5. **Indexing** — transcriptions + metadata stored in a dedicated Milvus collection for agent retrieval
 
+### Speaker Recognition
+
+Speaker identity is resolved across sessions in two stages of the video pipeline.
+
+**Stage 5 — WhisperX + embedding extraction**
+WhisperX transcribes and word-aligns the audio, then pyannote's `DiarizationPipeline` separates turns into anonymous per-video labels (`SPEAKER_00`, `SPEAKER_01`, …) using a cosine clustering threshold of 0.75. For every segment longer than 1.5 s, a 256-dim voice embedding is extracted with `pyannote/wespeaker-voxceleb-resnet34-LM` (ResNet34 trained on VoxCeleb) and saved to `diarizationout/segments.json`.
+
+**Stage 6 — Speaker match**
+All embeddings for each pyannote label are mean-pooled into a normalized centroid and searched against a persistent Milvus collection called `speaker_register` (FLAT index, cosine similarity). If the best hit scores ≥ 0.5, the label resolves to the existing `speaker_<n>` ID. If nothing matches, the speaker is auto-enrolled as a new `speaker_<n>` — up to 5 of their longest-turn embeddings are stored for future matching. Transcript files are then rewritten in-place, replacing anonymous labels with the persistent IDs.
+
+**Name assignment**
+Speaker IDs like `speaker_1` are opaque until the VLM (Gemma 4) infers a name from transcript content and keyframes. When a name is resolved, the `update_speaker_name` agent tool rewrites all transcript files for that video and updates the Milvus `speaker_register` entry so future videos match that voice directly to the resolved name.
+
 ---
 
 ## Inference Layer
